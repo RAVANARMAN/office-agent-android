@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="$(find . -maxdepth 2 -type f -name '*.zip' ! -name '*release-ready*' | head -n 1)"
+          ARCHIVE="$(find . -maxdepth 2 -type f -name '*.zip' | head -n 1)"
           if [ -z "$ARCHIVE" ]; then
             echo "No Android source ZIP found in the repository."
             echo "Upload office-agent.zip (or your Android project ZIP) to the repository root."
@@ -87,3 +87,4 @@ jobs:
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
+          
